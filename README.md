@@ -25,6 +25,7 @@ See `puzzle1.csv` and `puzzle2.csv`
 
 ## Example Puzzles
 <img width="823" height="603" alt="1stpuzzle" src="https://github.com/user-attachments/assets/d85ff272-085e-4b16-a67b-6cb831150e71" />
+
 ```bash
 Loaded Racks: [['spear', 'axe', 'spear', 'axe'], ['spear', 'sword', 'axe'], ['sword', 'axe', 'sword'], ['sword']]
 
@@ -42,6 +43,7 @@ Solved in 10 moves:
 ```
 
 <img width="823" height="603" alt="2ndpuzzle" src="https://github.com/user-attachments/assets/4304763f-bbe8-4011-8d4f-dba6d0939985" />
+
 ```bash
 Loaded Racks: [['sword', 'spear', 'sword', 'sword'], ['axe', 'sword', 'spear'], ['axe', 'axe', 'spear', 'spear'], []]
 
