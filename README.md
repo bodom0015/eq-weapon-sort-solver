@@ -4,12 +4,18 @@ Simple Python script that will solve the puzzle from EverQuest's Plane of Guile 
 
 
 ## Usage
+For using the solver with a UI:
+```bash
+python ./solver-ui.py
+```
+
+Advanced: For CLI solver via CSV:
 ```bash
 python ./solver.py puzzle1.csv
 python ./solver.py puzzle2.csv
 ```
 
-## Input Format
+## CSV Input Format
 ```csv
 rack1weapon1,rack1weapon2,rack1weapon3,rack1weapon4
 rack2weapon1,rack2weapon2,rack2weapon3,rack2weapon4
