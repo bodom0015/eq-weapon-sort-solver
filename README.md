@@ -70,7 +70,7 @@ rack4weapon1,rack4weapon2,rack4weapon3,rack4weapon4
 * Weapons are one of "spear", "sword", or "axe" - these are not case-sensitive
 * Empty spaces can be represented as such - e.g. `,,,` is an empty weapon rack
 
-See `puzzle1.csv` and `puzzle2.csv`
+See [`puzzle1.csv`](puzzle1.csv) and [`puzzle2.csv`](puzzle2.csv)
 
 ### Packaging
 To package as a standalone EXE file, you can install `pyinstaller`
