@@ -9,6 +9,9 @@ For using the solver with a UI:
 python ./solver-ui.py
 ```
 
+<img width="408" height="427" alt="Screenshot 2026-11-29 003921" src="https://github.com/user-attachments/assets/6557962e-0580-41d5-860d-1126797de64f" />
+
+
 Advanced: For CLI solver via CSV:
 ```bash
 python ./solver.py puzzle1.csv
