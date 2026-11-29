@@ -75,7 +75,6 @@ See `puzzle1.csv` and `puzzle2.csv`
 ### Packaging
 To package as a standalone EXE file, you can install `pyinstaller`
 ```bash
-Install PyInstaller
 python -m pip install pyinstaller
 ```
 
