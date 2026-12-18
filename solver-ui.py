@@ -84,9 +84,33 @@ class PuzzleSolverApp:
         ttk.Button(btn_frame, text="Solve Puzzle", command=self.run_solver).pack(side="left", padx=5)
         ttk.Button(btn_frame, text="Clear All", command=self.clear_all).pack(side="left", padx=5)
 
-        # Output Area
-        self.output = tk.Text(main_frame, height=12, width=48, state="disabled", font=("Consolas", 10))
+        # Output Area (Increased height from 12 to 22)
+        self.output = tk.Text(
+            main_frame,
+            height=22,
+            width=48,
+            state="disabled",
+            font=("Consolas", 10),
+            cursor="arrow"
+        )
         self.output.grid(row=6, column=0, columnspan=4)
+
+        # Configure strikethrough styling and click binding for step lines
+        self.output.tag_configure("completed", overstrike=True, foreground="#888888")
+        self.output.tag_bind("step", "<Button-1>", self.toggle_step)
+        self.output.tag_bind("step", "<Enter>", lambda e: self.output.config(cursor="hand2"))
+        self.output.tag_bind("step", "<Leave>", lambda e: self.output.config(cursor="arrow"))
+
+    def toggle_step(self, event):
+        index = self.output.index(f"@{event.x},{event.y}")
+        line_num = index.split(".")[0]
+        line_start = f"{line_num}.0"
+        line_end = f"{line_num}.end"
+
+        if "completed" in self.output.tag_names(line_start):
+            self.output.tag_remove("completed", line_start, line_end)
+        else:
+            self.output.tag_add("completed", line_start, line_end)
 
     def clear_all(self):
         for rack in self.slots:
@@ -112,9 +136,12 @@ class PuzzleSolverApp:
             if not solution:
                 self.set_output("Already solved!")
             else:
-                lines = [f"Solved in {len(solution)} moves:\n"]
-                lines.extend(f"{i}. {move}" for i, move in enumerate(solution, 1))
-                self.set_output("\n".join(lines))
+                self.output.config(state="normal")
+                self.output.delete("1.0", tk.END)
+                self.output.insert(tk.END, f"Solved in {len(solution)} moves (click a step to cross off):\n\n")
+                for i, move in enumerate(solution, 1):
+                    self.output.insert(tk.END, f"{i}. {move}\n", "step")
+                self.output.config(state="disabled")
         else:
             self.set_output("No solution found — click the east torch to reset!")
 
